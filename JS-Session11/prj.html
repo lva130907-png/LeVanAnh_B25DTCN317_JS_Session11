@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let students = [
+            { id: 1, name: "Nguyễn Văn An", age: 19, gpa: 9.0, status: "active" },
+            { id: 2, name: "Nguyễn Văn Bằng", age: 22, gpa: 5.0, status: "active" },
+            { id: 3, name: "Nguyễn Văn Công", age: 39, gpa: 2.0, status: "inactive" },
+            { id: 4, name: "Lê Thành Đạt", age: 29, gpa: 5.0, status: "inactive" },
+        ];
+
+        let nextId = 5;
+
+        const createStudent = () => {
+            let name = prompt("Mời nhập tên: ");
+            if (!name || name.trim() === "") {
+                alert("Tên không được để trống");
+                return;
+            }
+
+            let age = Number(prompt("Mời nhập tuổi: "));
+            if (isNaN(age) || age <= 0) {
+                alert("Giá trị tuổi không hợp lệ");
+                return;
+            }
+
+            let gpa = Number(prompt("Mời nhập GPA: "));
+            if (isNaN(gpa) || gpa < 0 || gpa > 10) {
+                alert("GPA không hợp lệ");
+                return;
+            }
+
+            let status = prompt("Mời nhập trạng thái (active/inactive): ");
+            if (status !== "active" && status !== "inactive") {
+                alert("Trạng thái không hợp lệ");
+                return;
+            }
+
+            let newStudent = {
+                id: nextId++,
+                name: name,
+                age: age,
+                gpa: gpa,
+                status: status,
+            };
+            students.push(newStudent);
+        }
+
+        const ReadAllStudent = (data) => {
+            let output = "Danh sách sinh viên \n";
+            for (let i = 0; i < data.length; i++) {
+                output += "| ID: " + data[i].id + " |Name: " + data[i].name + " |Tuổi: " + data[i].age + " |GPA: " + data[i].gpa + " |Trạng thái: " + data[i].status + " | \n";
+            }
+            alert(output);
+        }
+
+        const filterScholarship = () => {
+            let output = "Danh sách sinh viên đạt học bổng:\n";
+            for (let i = 0; i < students.length; i++) {
+                if (students[i].gpa > 8.0) {
+                    output += "| ID: " + students[i].id + " |Name: " + students[i].name + " |Tuổi: " + students[i].age + " |GPA: " + students[i].gpa + " |Trạng thái: " + students[i].status + " | \n";
+                }
+            }
+            alert(output);
+        }
+
+        const updateStudent = (findId) => {
+            let studentUpdate = null;
+            for (let i = 0; i < students.length; i++) {
+                if (students[i].id === findId) {
+                    studentUpdate = students[i];
+                    break;
+                }
+            }
+
+            if (!studentUpdate) {
+                alert("Không tìm thấy sinh viên");
+                return;
+            }
+
+            let newName = prompt("Mời nhập tên mới: (" + studentUpdate.name + ")");
+            if (!newName || newName.trim() === "") {
+                alert("Tên không hợp lệ!!");
+                return;
+            }
+
+            let newGpa = Number(prompt("Mời nhập GPA mới: (" + studentUpdate.gpa + ")"));
+            if (isNaN(newGpa) || newGpa < 0 || newGpa > 10) {
+                alert("GPA không hợp lệ");
+                return;
+            }
+
+            studentUpdate.name = newName;
+            studentUpdate.gpa = newGpa;
+        }
+
+        const deleteStudent = (findId) => {
+            for (let i = 0; i < students.length; i++) {
+                if (students[i].id === findId) {
+                    students.splice(i, 1);
+                    break;
+                }
+            }
+        }
+
+        const complianceVerification = () => {
+            let check = true;
+            for (let i = 0; i < students.length; i++) {
+                if (students[i].age < 18) {
+                    check = false;
+                    break;
+                }
+            }
+            if (check) alert("Tất cả sinh viên đều trên 18 tuổi");
+            else alert("Có sinh viên dưới 18 tuổi");
+        }
+
+        const academicStatistics = () => {
+            if (students.length === 0) return;
+            let totalGpa = 0;
+            let maxGpa = students[0].gpa;
+            for (let i = 0; i < students.length; i++) {
+                totalGpa += students[i].gpa;
+                if (students[i].gpa > maxGpa) {
+                    maxGpa = students[i].gpa;
+                }
+            }
+            alert("GPA Trung bình: " + (totalGpa / students.length).toFixed(2) + "\nGPA Cao nhất: " + maxGpa);
+        }
+
+        const dataNormalization = () => {
+            for (let i = 0; i < students.length; i++) {
+                students[i].name = students[i].name.toUpperCase();
+            }
+        }
+
+        let choice;
+        while (choice !== 9) {
+            choice = +prompt(`
+            1. Create Student
+            2. Read All Students
+            3. Filter Scholarship Candidates
+            4. Update Student Profile
+            5. Delete Record
+            6. Compliance Verification
+            7. Academic Statistics
+            8. Data Normalization
+            9. Exit
+            `);
+            switch (choice) {
+                case 1:
+                    createStudent();
+                    break;
+                case 2:
+                    ReadAllStudent(students);
+                    break;
+                case 3:
+                    filterScholarship();
+                    break;
+                case 4:
+                    let idEdit = Number(prompt("Mời nhập ID: "));
+                    updateStudent(idEdit);
+                    break;
+                case 5:
+                    let idDel = Number(prompt("Mời nhập ID: "));
+                    deleteStudent(idDel);
+                    break;
+                case 6:
+                    complianceVerification();
+                    break;
+                case 7:
+                    academicStatistics();
+                    break;
+                case 8:
+                    dataNormalization();
+                    break;
+                case 9:
+                    alert("Đã thoát!");
+                    break;
+                default:
+                    if (choice !== 9) alert("Lựa chọn không hợp lệ!");
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
